@@ -1337,7 +1337,7 @@ The Phish-Light AI project demonstrates robust security posture for a research p
 - Comprehensive preprocessing handles most Unicode-based evasion attacks
 - All code execution paths verified for safety
 - Excellent use of industry-standard, well-maintained libraries
-- Strong separation between trusted code and untrusted data
+- Strong separation between trusted code and untrusted data.
 
 ### Residual Risks
 - ⚠️ Unknown adversarial attacks (theoretically possible against any ML model)
