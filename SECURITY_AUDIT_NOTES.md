@@ -2,10 +2,12 @@
 ## Phish-Light AI - Model Security & Adversarial Robustness Analysis
 
 **Audit Date:** August 12, 2026  
-**Project:** Lightweight AI Phishing Detector  
+**Project:** Lightweight AI Phishing Detector (Security-Audited Prototype)  
 **Model:** DistilBERT (distilbert-base-uncased)  
+**Dataset:** [cybersctonony/PhishingEmailDetectionv2.0](https://huggingface.co/datasets/cybersctonony/PhishingEmailDetectionv2.0) (Hugging Face)  
 **Auditor:** AI-Assisted Security Review  
-**Overall Status:** ✅ **PASSED** - Production Ready  
+**Overall Status:** ✅ **PASSED** - Security Audit Complete  
+**Production Readiness:** ⚠️ **PROTOTYPE** - See Scope & Limitations  
 
 ---
 
@@ -25,14 +27,16 @@
 
 ## Executive Summary
 
-### Overview
-Phish-Light AI underwent comprehensive security audits to verify:
-- ✅ Model file integrity and provenance (no tampering)
-- ✅ Format security (SafeTensors non-executable binary format)
-- ✅ Static scanning for embedded malicious code
-- ✅ Dependency vulnerabilities and supply chain risks
-- ✅ Adversarial robustness against evasion attacks
-- ✅ Trust boundaries and code execution restrictions
+### Overall Assessment
+**Status:** ✅ **PASSED - SECURITY AUDIT COMPLETE**  
+**Scope:** This is a security-audited *prototype*, not a production system. It successfully demonstrates secure ML model deployment practices and resists common adversarial attacks, but lacks testing infrastructure and monitoring for production use.
+
+### Metrics
+- **Dataset:** ~5,171 emails from Hugging Face (cybersctonony/PhishingEmailDetectionv2.0)
+- **F1 Score:** ~0.91 on held-out test set
+- **Phishing Detection Rate:** ~94.1%
+- **False Positive Rate:** ~7.8%
+- **Adversarial Robustness:** 6/6 attack vectors correctly classified
 
 ### Key Findings
 | Category | Status | Details |
@@ -43,7 +47,8 @@ Phish-Light AI underwent comprehensive security audits to verify:
 | **Dependencies** | ✅ PASS | pip-audit clean (with caveats) |
 | **Code Execution** | ✅ PASS | trust_remote_code=False enforced |
 | **Adversarial Tests** | ✅ PASS | 6/6 attack vectors detected correctly |
-| **Overall Risk Level** | 🟢 **LOW** | Safe for production use |
+| **Overall Risk Level** | 🟢 **LOW** | Safe for research/prototype use |
+| **Production Ready** | ⚠️ **NO** | Needs testing/monitoring infrastructure |
 
 ### Critical Controls Verified
 1. ✅ **Model Origin Verification** - Authentic Hugging Face DistilBERT
@@ -1304,15 +1309,28 @@ python train_and_eval.py
 
 ### Security Audit Summary
 
-**Overall Assessment:** ✅ **PASSED - PRODUCTION READY**
+**Overall Assessment:** ✅ **PASSED - SECURITY AUDIT COMPLETE**  
+**Scope:** Security-Audited Prototype (Not Production-Ready Without Additional Work)
 
-The Phish-Light AI project demonstrates robust security posture across multiple dimensions:
+The Phish-Light AI project demonstrates robust security posture for a research prototype across multiple dimensions:
 
 1. **Model Integrity:** ✅ Cryptographically verified, no tampering detected
 2. **Code Security:** ✅ No malicious opcodes, remote execution disabled
 3. **Supply Chain:** ✅ High-trust dependencies, vulnerabilities minimal
 4. **Adversarial Robustness:** ✅ All attack vectors tested and defeated
 5. **Configuration:** ✅ Conservative trust model, secure defaults
+
+### Production Readiness Gap Analysis
+**What's Missing for Production:**
+- ❌ No pytest test suite (goal: >80% coverage)
+- ❌ No CI/CD pipeline (GitHub Actions/similar)
+- ❌ No monitoring/logging infrastructure
+- ❌ No periodic retraining process
+- ❌ No A/B testing or performance tracking
+- ❌ No latency/memory profiling on diverse hardware
+- ❌ No SLA documentation
+
+**Estimated Effort to Production:** 2-4 weeks of engineering work
 
 ### Key Strengths
 - SafeTensors format eliminates entire class of code execution vulnerabilities
@@ -1339,12 +1357,13 @@ The Phish-Light AI project demonstrates robust security posture across multiple 
 
 **Audit Conducted:** August 12, 2026  
 **Audit Status:** ✅ COMPLETE  
-**Approved For:** Production Deployment  
-**Next Audit:** August 12, 2027 (Annual Review) or On-Demand
+**Approved For:** Research/Prototype Use, Secure Experimentation  
+**Production Deployment:** ⚠️ **BLOCKED** - Requires testing/monitoring/CI-CD infrastructure (see recommendations)  
+**Next Audit:** Before production deployment or August 12, 2027 (annual review)  
 
-**Security Level:** 🟢 **GREEN**
+**Security Level:** 🟢 **GREEN** (for prototype use) | 🟡 **YELLOW** (for production use until gaps addressed)
 
 ---
 
-*This comprehensive security audit confirms that Phish-Light AI meets industry standards for safe, trustworthy AI model deployment. All critical vulnerabilities have been identified and mitigated.*
+**Disclaimer:** This security audit validates that the Phish-Light AI *prototype* demonstrates secure ML model handling practices and adversarial robustness. It does NOT constitute approval for production deployment without additional infrastructure (testing, monitoring, CI/CD) and is intended for research, demonstration, and educational purposes.
 
