@@ -213,7 +213,7 @@ python adversarial_robustness_testing.py
 ## 📈 Model Performance
 
 ### Dataset
-**Source:** [cybersctonony/PhishingEmailDetectionv2.0](https://huggingface.co/datasets/cybersectony/PhishingEmailDetectionv2.0) (Hugging Face)
+**Source:** [cybersectony/PhishingEmailDetectionv2.0](https://huggingface.co/datasets/cybersectony/PhishingEmailDetectionv2.0) (Hugging Face)
 - **Total Samples:** ~5,171 emails (after deduplication)
 - **Class Distribution:** ~60% phishing, ~40% legitimate
 - **Train/Test Split:** 80/20 stratified
@@ -241,7 +241,7 @@ python adversarial_robustness_testing.py
 - **Precision (Phishing Class):** ~88.5%
 - **F1 Score:** ~0.91 (harmonic mean of precision/recall)
 
-**Note on Metrics:** Scores vary based on dataset distribution and class balance. These numbers reflect performance on the cybersctonony dataset after stratified 80/20 split. Real-world performance may differ based on email type distribution and domain-specific phishing patterns.
+**Note on Metrics:** Scores vary based on dataset distribution and class balance. These numbers reflect performance on the cybersectony dataset after stratified 80/20 split. Real-world performance may differ based on email type distribution and domain-specific phishing patterns.
 
 ---
 
